@@ -1,0 +1,81 @@
+{
+  "method": "unsupervised_variance_and_spearman_filter",
+  "correlation_threshold": 0.95,
+  "target_columns_used_for_selection": [],
+  "features_by_job": {
+    "blackbox-http": [
+      "success_rate_1m",
+      "probe_success",
+      "latency_mean_5m",
+      "success_rate_5m",
+      "http_transfer",
+      "probe_duration_seconds",
+      "http_tls",
+      "http_connect",
+      "latency_max_1m",
+      "latency_mean_1m",
+      "http_processing",
+      "latency_max_5m",
+      "http_resolve"
+    ],
+    "blackbox-icmp": [
+      "icmp_setup",
+      "latency_max_5m",
+      "success_rate_5m",
+      "latency_std_1m",
+      "latency_mean_1m",
+      "icmp_rtt",
+      "icmp_resolve",
+      "probe_success",
+      "latency_max_1m",
+      "probe_duration_seconds",
+      "success_rate_1m"
+    ],
+    "blackbox-tcp": [
+      "probe_duration_seconds",
+      "latency_mean_1m",
+      "latency_std_1m",
+      "latency_mean_5m",
+      "latency_max_1m",
+      "latency_std_5m",
+      "latency_max_5m"
+    ]
+  },
+  "dropped_by_job": {
+    "blackbox-http": [
+      {
+        "feature": "latency_std_1m",
+        "reason": "redundan_korelasi_spearman",
+        "correlated_with": "latency_max_1m",
+        "abs_correlation": 0.9676353041646686
+      },
+      {
+        "feature": "latency_std_5m",
+        "reason": "redundan_korelasi_spearman",
+        "correlated_with": "latency_max_5m",
+        "abs_correlation": 0.9588820065008008
+      },
+      {
+        "feature": "probe_http_status_code",
+        "reason": "redundan_korelasi_spearman",
+        "correlated_with": "probe_success",
+        "abs_correlation": 1.0
+      }
+    ],
+    "blackbox-icmp": [
+      {
+        "feature": "latency_std_5m",
+        "reason": "redundan_korelasi_spearman",
+        "correlated_with": "success_rate_5m",
+        "abs_correlation": 0.9845867860508309
+      },
+      {
+        "feature": "latency_mean_5m",
+        "reason": "redundan_korelasi_spearman",
+        "correlated_with": "success_rate_5m",
+        "abs_correlation": 0.983173676522623
+      }
+    ],
+    "blackbox-tcp": []
+  }
+}
